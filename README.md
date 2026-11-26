@@ -723,7 +723,7 @@ Vulnerability_Scan:
           retention-days: 7
 
       - name: Grype Image Scan (JSON Report)
-        uses: anchore/scan-action@v7
+        uses: anchore/scan-action@v7.4.3
         with:
           image: local/app:${{ needs.docker-build-artifact.outputs.short_sha }}
           output-format: json
