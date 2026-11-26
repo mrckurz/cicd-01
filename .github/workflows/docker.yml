@@ -90,6 +90,23 @@ jobs:
           path: trivy-image-report.json
           retention-days: 7
 
+      - name: Grype Image Scan (JSON Report)
+        uses: anchore/scan-action@v7
+        with:
+          image: local/app:${{ needs.docker-build-artifact.outputs.short_sha }}
+          output-format: json
+          output-file: grype-image-report.json
+          severity-cutoff: high
+          fail-build: false              # report only; set to true to use it as a quality gate
+
+      - name: Upload Grype JSON Report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: grype-image-report
+          path: grype-image-report.json
+          retention-days: 7
+
       - name: Scan IaC
         uses: aquasecurity/trivy-action@v0.36.0
         continue-on-error: true
